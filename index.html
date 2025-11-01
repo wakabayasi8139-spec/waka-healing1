@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Waka Healing</title>
+    <meta name="description" content="レイキ × 九星気学 × 12ステップ × 引き寄せ — やさしいスピリチュアルで心身をととのえる。Waka Healing 公式サイト。" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      /* Smooth anchor offset for sticky header */
+      :target::before { content: ""; display: block; height: 96px; margin-top: -96px; }
+    </style>
+    <script>
+      // Simple i18n toggle (JA/EN). Persist choice in localStorage.
+      const COPY = {
+        ja: {
+          brand: "Waka Healing",
+          subBrand: "レイキ × 九星気学 × 12ステップ × 引き寄せ",
+          ctaPrimary: "無料相談する",
+          ctaSecondary: "メニューを見る",
+          heroTitle: "心と体をゆるめて、望む現実へ。",
+          heroBody: "やさしいレイキヒーリングと、九星気学・12ステップ・引き寄せノートの伴走で、あなた本来の流れをひらきます。はじめての方も安心してどうぞ。",
+          badges: ["遠隔OK", "初心者歓迎", "横浜発", "オンライン/対面"],
+          nav: { services: "メニュー", about: "プロフィール", pricing: "料金", booking: "予約", faq: "よくある質問", contact: "お問い合わせ" },
+          services: {
+            title: "メニュー",
+            items: [
+              { title: "レイキヒーリング", body: "手当て（対面/遠隔）で全身を深くリラックス。自己治癒力を引き出し、睡眠の質や感情の整いをサポート。" },
+              { title: "九星気学 鑑定", body: "一白水星〜九紫火星までの気質・運勢・相性・時期を読み、行動がラクになる指針を提供。" },
+              { title: "12ステップ・コーチング", body: "手放し・感謝・行動の整序で、自己肯定感と生きやすさを底上げ。依存や思考グルグルから卒業。" },
+              { title: "引き寄せノート伴走", body: "毎日の言葉を純粋ポジティブに言い換え、望む現実のチャンネルに合わせ続ける実践サポート。" }
+            ]
+          },
+          about: {
+            title: "プロフィール",
+            body: "Waka｜レイキティーチャー／九星気学／12ステップ実践者。毎朝のレイキとアファメーションで心身を整え、SNSで“誰もが幸せになれる実感”を広めています。『否定形を使わない言葉』を大切に、やさしく実用的なスピリチュアルをお届けします。"
+          },
+          pricing: {
+            title: "料金（目安）",
+            note: "※価格は予告なく変更することがあります。体験セッションもご用意しています。",
+            plans: [
+              { name: "レイキ60分", price: "¥8,000", features: ["対面 or 遠隔", "ヒアリング10分付", "アフターケア指南"] },
+              { name: "九星気学 鑑定", price: "¥5,500", features: ["生年月日から鑑定", "相性・時期の指針", "PDF要点メモ"] },
+              { name: "12ステップ・伴走(50分)", price: "¥12,000", features: ["現状の整理", "手放し＆感謝の設計", "次の一歩の具体化"] },
+              { name: "引き寄せノート伴走 (4回/月)", price: "¥28,000", features: ["週1セッション", "言い換えテンプレ集", "進捗フィードバック"] }
+            ]
+          },
+          booking: {
+            title: "予約・お問い合わせ",
+            lead: "まずは無料相談（10〜15分・オンライン）で、あなたに合うメニューをご提案します。",
+            buttons: { line: "LINEで相談", calendly: "日程をえらぶ", twitter: "X(旧Twitter)へ" }
+          },
+          faq: {
+            title: "よくある質問",
+            qas: [
+              { q: "はじめてでも大丈夫？", a: "もちろんです。やさしい説明とシンプルなステップで進めます。必要なのは『大丈夫を選ぶ』気持ちだけ。" },
+              { q: "遠隔レイキでも効果はありますか？", a: "個人差はありますが、多くの方が『深く眠れた』『肩の力が抜けた』などの体感をお話しくださいます。" },
+              { q: "支払い方法は？", a: "銀行振込・クレジットカード（オンライン決済）に対応予定です。詳細はご予約時にご案内します。" }
+            ]
+          },
+          contact: { title: "お問い合わせ", note: "SNSのDMまたはフォームからどうぞ。", fields: ["お名前", "メールアドレス", "ご用件"] },
+          footerRights: "© " + new Date().getFullYear() + " Waka Healing. All rights reserved."
+        },
+        en: {
+          brand: "Waka Healing",
+          subBrand: "Reiki • Nine-Star Ki • 12-Step Coaching • Manifestation Journaling",
+          ctaPrimary: "Free Discovery Call",
+          ctaSecondary: "View Services",
+          heroTitle: "Soften your body & mind, step into the reality you desire.",
+          heroBody: "Gentle Reiki sessions plus Nine‑Star Ki, 12‑Step inspired coaching, and manifestation journaling support — so you can move with your natural flow.",
+          badges: ["Remote OK", "Beginner Friendly", "From Yokohama", "Online/Offline"],
+          nav: { services: "Services", about: "About", pricing: "Pricing", booking: "Booking", faq: "FAQ", contact: "Contact" },
+          services: {
+            title: "Services",
+            items: [
+              { title: "Reiki Healing", body: "Hands‑on or remote sessions to deeply relax the whole body, supporting self‑healing and emotional balance." },
+              { title: "Nine‑Star Ki Reading", body: "Understand temperament, timing, and compatibility to choose actions with ease." },
+              { title: "12‑Step Style Coaching", body: "Letting go, gratitude, and simple actions to raise self‑esteem and everyday ease." },
+              { title: "Manifestation Journal Buddy", body: "Daily positive language rewrites and support to keep your dial tuned to what you desire." }
+            ]
+          },
+          about: { title: "About", body: "Waka — Reiki Teacher / Nine‑Star Ki / 12‑Step practitioner. I share practical, gentle spirituality through daily Reiki and affirmations, focusing on purely positive language." },
+          pricing: {
+            title: "Pricing (Guide)",
+            note: "*Subject to change. Trial sessions available.",
+            plans: [
+              { name: "Reiki 60min", price: "¥8,000", features: ["In‑person or Remote", "10‑min Intake", "After‑care tips"] },
+              { name: "Nine‑Star Ki Reading", price: "¥5,500", features: ["From DOB", "Timing & Compatibility", "PDF Summary"] },
+              { name: "12‑Step Buddy (50min)", price: "¥12,000", features: ["Clarify Now", "Let‑go & Gratitude plan", "Next actions"] },
+              { name: "Manifestation Buddy (4/mo)", price: "¥28,000", features: ["Weekly sessions", "Rewrite templates", "Progress feedback"] }
+            ]
+          },
+          booking: { title: "Booking / Inquiry", lead: "Start with a 10–15min online discovery call and get a menu tailored to you.", buttons: { line: "Chat on LINE", calendly: "Pick a time", twitter: "Go to X (Twitter)" } },
+          faq: {
+            title: "FAQ",
+            qas: [
+              { q: "Is this okay for first‑timers?", a: "Absolutely. Clear, gentle steps. All you need is a willingness to feel ‘I’m okay.’" },
+              { q: "Does remote Reiki work?", a: "Experiences vary, but many clients report deeper sleep and a relaxed body after sessions." },
+              { q: "How do I pay?", a: "Bank transfer and credit card via online checkout (details at booking)." }
+            ]
+          },
+          contact: { title: "Contact", note: "DM on social or use the form.", fields: ["Name", "Email", "Message"] },
+          footerRights: "© " + new Date().getFullYear() + " Waka Healing. All rights reserved."
+        }
+      };
+      function setLang(lang) {
+        localStorage.setItem("waka_lang", lang);
+        render(lang);
+      }
+      function getLang() {
+        return localStorage.getItem("waka_lang") || "ja";
+      }
+      function render(lang) {
+        const t = COPY[lang];
+        document.querySelectorAll("[data-text]").forEach(el => {
+          const path = el.getAttribute("data-text").split(".");
+          let cur = t;
+          for (const p of path) cur = cur[p];
+          el.textContent = cur;
+        });
+        // Lists
+        const badges = document.getElementById("badges");
+        badges.innerHTML = "";
+        t.badges.forEach(b => {
+          const span = document.createElement("span");
+          span.className = "px-3 py-1 rounded-full border text-xs bg-white/70";
+          span.textContent = b;
+          badges.appendChild(span);
+        });
+        const svc = document.getElementById("services-grid");
+        svc.innerHTML = "";
+        t.services.items.forEach((s,i)=>{
+          const card = document.createElement("div");
+          card.className = "rounded-2xl p-5 bg-white border shadow-sm";
+          card.innerHTML = `
+            <div class="h-10 w-10 rounded-xl bg-slate-900/90 text-white flex items-center justify-center font-bold">${i+1}</div>
+            <h3 class="mt-4 font-semibold text-lg">${s.title}</h3>
+            <p class="mt-2 text-sm text-slate-700">${s.body}</p>
+          `;
+          svc.appendChild(card);
+        });
+        const plans = document.getElementById("pricing-grid");
+        plans.innerHTML = "";
+        t.pricing.plans.forEach((p,i)=>{
+          const card = document.createElement("div");
+          card.className = "rounded-2xl p-5 border bg-white shadow-sm";
+          card.innerHTML = `
+            <h3 class="font-semibold text-lg">${p.name}</h3>
+            <div class="mt-2 text-2xl font-extrabold tracking-tight">${p.price}</div>
+            <ul class="mt-3 space-y-2 text-sm text-slate-700">
+              ${p.features.map(f=>`<li class="flex items-start gap-2"><span class="mt-1 h-1.5 w-1.5 rounded-full bg-slate-900/80"></span><span>${f}</span></li>`).join("")}
+            </ul>
+            <a href="#booking" class="mt-5 inline-block px-4 py-2 rounded-xl bg-slate-900 text-white text-sm font-semibold hover:opacity-90">${t.nav.booking}</a>
+          `;
+          plans.appendChild(card);
+        });
+        const faq = document.getElementById("faq-grid");
+        faq.innerHTML = "";
+        t.faq.qas.forEach((qa)=>{
+          const card = document.createElement("div");
+          card.className = "rounded-2xl p-5 bg-white border shadow-sm";
+          card.innerHTML = `<h3 class="font-semibold">Q. ${qa.q}</h3><p class="mt-2 text-slate-700">${qa.a}</p>`;
+          faq.appendChild(card);
+        });
+        const contact = document.getElementById("contact-fields");
+        contact.innerHTML = "";
+        t.contact.fields.forEach((f)=>{
+          const input = document.createElement("input");
+          input.placeholder = f;
+          input.className = "px-4 py-3 rounded-xl border bg-white focus:outline-none focus:ring-2 focus:ring-slate-900/20";
+          contact.appendChild(input);
+        });
+        // Footer rights
+        document.getElementById("rights").textContent = t.footerRights;
+        // Buttons
+        document.getElementById("ctaPrimary").textContent = t.ctaPrimary;
+        document.getElementById("ctaSecondary").textContent = t.ctaSecondary;
+        // Nav
+        document.querySelector("[data-nav='services']").textContent = t.nav.services;
+        document.querySelector("[data-nav='about']").textContent = t.nav.about;
+        document.querySelector("[data-nav='pricing']").textContent = t.nav.pricing;
+        document.querySelector("[data-nav='booking']").textContent = t.nav.booking;
+        document.querySelector("[data-nav='faq']").textContent = t.nav.faq;
+        document.querySelector("[data-nav='contact']").textContent = t.nav.contact;
+      }
+      document.addEventListener("DOMContentLoaded", () => {
+        const btn = document.getElementById("lang-toggle");
+        btn.addEventListener("click", () => {
+          const cur = getLang();
+          setLang(cur === "ja" ? "en" : "ja");
+          btn.textContent = cur === "ja" ? "日本語" : "EN";
+        });
+        // initial
+        const cur = getLang();
+        if (cur === "ja") document.getElementById("lang-toggle").textContent = "EN";
+        if (cur === "en") document.getElementById("lang-toggle").textContent = "日本語";
+        render(cur);
+      });
+    </script>
+  </head>
+  <body class="min-h-screen bg-gradient-to-b from-white to-slate-50 text-slate-900">
+    <!-- Header -->
+    <header class="sticky top-0 z-50 backdrop-blur bg-white/75 border-b">
+      <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+        <a href="#" class="font-bold text-xl tracking-tight" data-text="brand">Waka Healing</a>
+        <nav class="hidden md:flex gap-6 text-sm">
+          <a href="#services" class="hover:opacity-70" data-nav="services">メニュー</a>
+          <a href="#about" class="hover:opacity-70" data-nav="about">プロフィール</a>
+          <a href="#pricing" class="hover:opacity-70" data-nav="pricing">料金</a>
+          <a href="#booking" class="hover:opacity-70" data-nav="booking">予約</a>
+          <a href="#faq" class="hover:opacity-70" data-nav="faq">よくある質問</a>
+          <a href="#contact" class="hover:opacity-70" data-nav="contact">お問い合わせ</a>
+        </nav>
+        <div class="flex items-center gap-3">
+          <button id="lang-toggle" class="px-3 py-1.5 rounded-full border text-xs hover:bg-slate-100" aria-label="Toggle language">EN</button>
+          <a href="#booking" id="ctaPrimary" class="px-4 py-2 rounded-full bg-slate-900 text-white text-sm hover:opacity-90">無料相談する</a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="relative overflow-hidden">
+      <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_20%_10%,rgba(59,130,246,0.08),transparent_40%),radial-gradient(circle_at_80%_30%,rgba(16,185,129,0.08),transparent_40%)]"></div>
+      <div class="max-w-6xl mx-auto px-4 py-20 md:py-28 relative">
+        <p class="text-sm md:text-base opacity-70" data-text="subBrand">レイキ × 九星気学 × 12ステップ × 引き寄せ</p>
+        <h1 class="mt-3 text-3xl md:text-5xl font-extrabold tracking-tight leading-tight" data-text="heroTitle">心と体をゆるめて、望む現実へ。</h1>
+        <p class="mt-4 max-w-2xl text-slate-700" data-text="heroBody">やさしいレイキヒーリングと…</p>
+        <div id="badges" class="mt-6 flex flex-wrap gap-2"></div>
+        <div class="mt-8 flex gap-3">
+          <a href="#booking" id="ctaPrimary_2" class="px-5 py-3 rounded-xl bg-slate-900 text-white text-sm font-semibold hover:opacity-90">無料相談する</a>
+          <a href="#services" id="ctaSecondary" class="px-5 py-3 rounded-xl border text-sm font-semibold hover:bg-slate-100">メニューを見る</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section id="services" class="relative">
+      <div class="max-w-6xl mx-auto px-4 py-16 md:py-20">
+        <h2 class="text-2xl md:text-3xl font-bold" data-text="services.title">メニュー</h2>
+        <div id="services-grid" class="mt-8 grid md:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6"></div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="relative bg-white">
+      <div class="max-w-6xl mx-auto px-4 py-16 md:py-20 grid md:grid-cols-2 gap-8 items-center">
+        <div>
+          <h2 class="text-2xl md:text-3xl font-bold" data-text="about.title">プロフィール</h2>
+          <p class="mt-4 text-slate-700 leading-relaxed" data-text="about.body">プロフィール本文</p>
+          <div class="mt-6 flex gap-3">
+            <a href="#booking" class="px-4 py-2 rounded-xl bg-slate-900 text-white text-sm font-semibold hover:opacity-90" id="ctaPrimary_about">無料相談する</a>
+            <a href="#pricing" class="px-4 py-2 rounded-xl border text-sm font-semibold hover:bg-slate-100" data-nav="pricing">料金</a>
+          </div>
+        </div>
+        <div class="aspect-[4/3] rounded-2xl bg-gradient-to-br from-slate-200 to-slate-100 border shadow-inner flex items-center justify-center">
+          <span class="text-slate-500">画像エリア（ロゴや施術写真）</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing -->
+    <section id="pricing" class="relative">
+      <div class="max-w-6xl mx-auto px-4 py-16 md:py-20">
+        <h2 class="text-2xl md:text-3xl font-bold" data-text="pricing.title">料金（目安）</h2>
+        <p class="mt-2 text-sm text-slate-600" data-text="pricing.note">※価格は予告なく変更…</p>
+        <div id="pricing-grid" class="mt-8 grid md:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6"></div>
+      </div>
+    </section>
+
+    <!-- Booking -->
+    <section id="booking" class="relative bg-white">
+      <div class="max-w-6xl mx-auto px-4 py-16 md:py-20">
+        <h2 class="text-2xl md:text-3xl font-bold" data-text="booking.title">予約・お問い合わせ</h2>
+        <p class="mt-3 text-slate-700 max-w-2xl" data-text="booking.lead">まずは無料相談…</p>
+        <div class="mt-6 flex flex-wrap gap-3">
+          <a href="#" class="px-4 py-2 rounded-xl bg-green-600 text-white text-sm font-semibold hover:opacity-90" data-text="booking.buttons.line">LINEで相談</a>
+          <a href="#" class="px-4 py-2 rounded-xl border text-sm font-semibold hover:bg-slate-100" data-text="booking.buttons.calendly">日程をえらぶ</a>
+          <a href="#" class="px-4 py-2 rounded-xl border text-sm font-semibold hover:bg-slate-100" data-text="booking.buttons.twitter">X(旧Twitter)へ</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="relative">
+      <div class="max-w-6xl mx-auto px-4 py-16 md:py-20">
+        <h2 class="text-2xl md:text-3xl font-bold" data-text="faq.title">よくある質問</h2>
+        <div id="faq-grid" class="mt-6 grid md:grid-cols-2 gap-6"></div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="relative bg-white">
+      <div class="max-w-6xl mx-auto px-4 py-16 md:py-20">
+        <h2 class="text-2xl md:text-3xl font-bold" data-text="contact.title">お問い合わせ</h2>
+        <p class="mt-2 text-slate-700" data-text="contact.note">SNSのDMまたはフォームからどうぞ。</p>
+        <form class="mt-6 grid md:grid-cols-3 gap-3" onsubmit="alert('デモです。フォーム連携で実装できます。'); return false;">
+          <div id="contact-fields" class="contents"></div>
+          <button type="submit" class="md:col-span-3 px-4 py-3 rounded-xl bg-slate-900 text-white text-sm font-semibold hover:opacity-90">送信</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t">
+      <div class="max-w-6xl mx-auto px-4 py-10 text-sm text-slate-600 flex flex-col md:flex-row items-center justify-between gap-4">
+        <div class="flex items-center gap-2">
+          <span class="font-semibold" data-text="brand">Waka Healing</span>
+          <span class="opacity-70">·</span>
+          <span data-text="subBrand">レイキ × 九星気学 × 12ステップ × 引き寄せ</span>
+        </div>
+        <div class="flex gap-4">
+          <a href="#" class="hover:opacity-70">LINE</a>
+          <a href="#" class="hover:opacity-70">X/Twitter</a>
+          <a href="#" class="hover:opacity-70">Instagram</a>
+        </div>
+        <div id="rights" class="opacity-70">© 2025 Waka Healing. All rights reserved.</div>
+      </div>
+    </footer>
+  </body>
+</html>
